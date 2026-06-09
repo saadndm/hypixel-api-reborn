@@ -71,6 +71,7 @@ import Color from './Structures/Color.ts';
 import CopsAndCrims from './Structures/MiniGames/CopsAndCrims/CopsAndCrims.ts';
 import CopsAndCrimsGamemode from './Structures/MiniGames/CopsAndCrims/CopsAndCrimsGamemode.ts';
 import CopsAndCrimsGun from './Structures/MiniGames/CopsAndCrims/CopsAndCrimsGun.ts';
+import Disasters from './Structures/MiniGames/Arcade/Disasters.ts';
 import DragonWars from './Structures/MiniGames/Arcade/DragonWars.ts';
 import DrawTheirThing from './Structures/MiniGames/Arcade/DrawTheirThing.ts';
 import Dropper from './Structures/MiniGames/Arcade/Dropper/Dropper.ts';
@@ -527,6 +528,7 @@ export {
   CopsAndCrims,
   CopsAndCrimsGamemode,
   CopsAndCrimsGun,
+  Disasters,
   DragonWars,
   DrawTheirThing,
   Dropper,
@@ -981,6 +983,7 @@ export default {
   CopsAndCrims,
   CopsAndCrimsGamemode,
   CopsAndCrimsGun,
+  Disasters,
   DragonWars,
   DrawTheirThing,
   Dropper,

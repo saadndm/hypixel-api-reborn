@@ -1,6 +1,7 @@
 import Arcade from './Arcade.ts';
 import ArcadeOptions from './ArcadeOptions.ts';
 import BlockingDead from './BlockingDead.ts';
+import Disasters from './Disasters.ts';
 import DragonWars from './DragonWars.ts';
 import DrawTheirThing from './DrawTheirThing.ts';
 import Dropper from './Dropper/Dropper.ts';
@@ -132,6 +133,9 @@ test('Arcade', () => {
   expect(data.blockingDead).toBeDefined();
   expect(data.blockingDead).toBeInstanceOf(BlockingDead);
   expectTypeOf(data.blockingDead).toEqualTypeOf<BlockingDead>();
+  expect(data.disasters).toBeDefined();
+  expect(data.disasters).toBeInstanceOf(Disasters);
+  expectTypeOf(data.disasters).toEqualTypeOf<Disasters>();
   expect(data.dragonWars).toBeDefined();
   expect(data.dragonWars).toBeInstanceOf(DragonWars);
   expectTypeOf(data.dragonWars).toEqualTypeOf<DragonWars>();
