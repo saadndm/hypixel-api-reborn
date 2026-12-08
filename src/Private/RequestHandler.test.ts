@@ -102,3 +102,32 @@ test('RequestHandler (Rate Limited)', async () => {
   vi.restoreAllMocks();
   client.destroy();
 });
+
+test('RequestHandler (Timeout)', async () => {
+  const client = new Client(process.env.HYPIXEL_KEY ?? '', { cache: false, checkForUpdates: false, timeout: 50 });
+  client.requestHandler.setBaseURL(process.env.HYPIXEL_URL);
+  const fetchSpy = vi.spyOn(global, 'fetch').mockImplementation(
+    (_input, init) =>
+      new Promise((_resolve, reject) => {
+        init?.signal?.addEventListener('abort', () => reject(init.signal?.reason));
+      })
+  );
+  await expect(() => client.requestHandler.request('/boosters')).rejects.toThrow(
+    Errors.REQUEST_TIMEOUT.replace(/{timeout}/, '50')
+  );
+  expect(fetchSpy.mock.calls[0]?.[1]?.signal).toBeInstanceOf(AbortSignal);
+  vi.restoreAllMocks();
+  client.destroy();
+});
+
+test('RequestHandler (Timeout Disabled)', async () => {
+  const client = new Client(process.env.HYPIXEL_KEY ?? '', { cache: false, checkForUpdates: false, timeout: 0 });
+  client.requestHandler.setBaseURL(process.env.HYPIXEL_URL);
+  const fetchSpy = vi
+    .spyOn(global, 'fetch')
+    .mockResolvedValue({ ...defaultRequestData, status: 403, json: () => Promise.resolve({ success: false }) } as any);
+  await expect(() => client.requestHandler.request('/boosters')).rejects.toThrow(Errors.INVALID_API_KEY);
+  expect(fetchSpy.mock.calls[0]?.[1]?.signal).toBeUndefined();
+  vi.restoreAllMocks();
+  client.destroy();
+});

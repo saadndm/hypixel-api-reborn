@@ -8,5 +8,6 @@ export interface ClientOptions {
   silent?: boolean;
   checkForUpdates?: boolean;
   checkForUpdatesInterval?: number;
+  timeout?: number;
   mowojang?: MowojangClient;
 }

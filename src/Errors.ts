@@ -33,6 +33,7 @@ class Errors {
   static NO_SKYBLOCK_PROFILES: string = '[Hypixel-API-Reborn] The player has no SkyBlock profiles.';
   static BAD_AUCTION_FILTER: string =
     '[Hypixel-API-Reborn] Unexpected filter for Client#getSkyBlockAuction. Expected one of "PROFILE", "PLAYER", "AUCTION_ID", but got something else.';
+  static REQUEST_TIMEOUT: string = '[Hypixel-API-Reborn] Request timed out after {timeout}ms.';
   static INVALID_BASE_URL: string = '[Hypixel-API-Reborn] Invalid Request URL.';
   static INVALID_BASE_URL_SLASH: string = "[Hypixel-API-Reborn] Invalid Request URL. Please don't end with a /";
   static INVALID_DUELS_TITLE_REQUIREMENT: string =

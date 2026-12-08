@@ -24,6 +24,24 @@ class RequestHandler {
     } (https://npmjs.com/package/hypixel-api-reborn github:Hypixel-API-Reborn/hypixel-api-reborn)`;
   }
 
+  private timeoutSignal(): AbortSignal | undefined {
+    const timeout = this.client.options.timeout;
+    return timeout && timeout > 0 ? AbortSignal.timeout(timeout) : undefined;
+  }
+
+  private async withTimeoutError<T>(promise: Promise<T>): Promise<T> {
+    try {
+      return await promise;
+    } catch (error) {
+      if (error instanceof Error && error.name === 'TimeoutError') {
+        throw new HypixelAPIRebornError(
+          Errors.REQUEST_TIMEOUT.replace(/{timeout}/, String(this.client.options.timeout))
+        );
+      }
+      throw error;
+    }
+  }
+
   async request(endpoint: string, options?: RequestOptions): Promise<RawRequestData> {
     options = { noCache: options?.noCache ?? false, noCacheCheck: options?.noCacheCheck ?? false };
     if (!options.noCacheCheck && this.client.cacheHandler.has(endpoint)) {
@@ -31,15 +49,19 @@ class RequestHandler {
       data.cached = true;
       return data;
     }
-    const res = await fetch(this.BASE_URL + endpoint, {
-      headers: { 'API-Key': this.client.key, 'User-Agent': this.getUserAgent() }
-    });
+    const signal = this.timeoutSignal();
+    const res = await this.withTimeoutError(
+      fetch(this.BASE_URL + endpoint, {
+        headers: { 'API-Key': this.client.key, 'User-Agent': this.getUserAgent() },
+        signal
+      })
+    );
     if (res.status >= 500 && res.status < 528) {
       throw new HypixelAPIRebornError(
         Errors.ERROR_STATUSTEXT.replace(/{statustext}/, `Server Error : ${res.status} ${res.statusText}`)
       );
     }
-    const parsedRes = (await res.json()) as Record<string, any>;
+    const parsedRes = (await this.withTimeoutError(res.json())) as Record<string, any>;
     if (res.status === 400) {
       throw new HypixelAPIRebornError(
         Errors.ERROR_CODE_CAUSE.replace(/{code}/, '400 Bad Request').replace(/{cause}/, parsedRes.cause || 'UNKNOWN')
@@ -96,8 +118,10 @@ class RequestHandler {
       data.cached = true;
       return data;
     }
-    const res = await fetch(url, { headers: { 'User-Agent': this.getUserAgent() } });
-    const parsedRes = await res.json();
+    const res = await this.withTimeoutError(
+      fetch(url, { headers: { 'User-Agent': this.getUserAgent() }, signal: this.timeoutSignal() })
+    );
+    const parsedRes = await this.withTimeoutError(res.json());
     const requestData = new RawRequestData(parsedRes, res.headers, {
       status: res.status,
       options: { noCache: false },

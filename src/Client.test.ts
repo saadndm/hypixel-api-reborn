@@ -155,6 +155,10 @@ test('Client (No Options)', () => {
   expectTypeOf(client.options.checkForUpdatesInterval).toEqualTypeOf<number | undefined>();
   expect(client.options.checkForUpdatesInterval).toBe(60);
 
+  expect(client.options.timeout).toBeDefined();
+  expectTypeOf(client.options.timeout).toEqualTypeOf<number | undefined>();
+  expect(client.options.timeout).toBe(0);
+
   expect(client.requestHandler).toBeDefined();
   expect(client.requestHandler).toBeInstanceOf(RequestHandler);
   expectTypeOf(client.requestHandler).toEqualTypeOf<RequestHandler>();

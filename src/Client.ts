@@ -109,6 +109,7 @@ class Client {
       silent: options?.silent ?? false,
       checkForUpdates: options?.checkForUpdates ?? true,
       checkForUpdatesInterval: options?.checkForUpdatesInterval ?? 60,
+      timeout: options?.timeout ?? 0,
       mowojang: options?.mowojang
     };
   }
